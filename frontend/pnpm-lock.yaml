@@ -7,6 +7,12 @@ settings:
 importers:
   .:
     dependencies:
+      '@fontsource-variable/inter':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource-variable/syne':
+        specifier: ^5.3.1
+        version: 5.3.1
       frontend:
         specifier: 'link:'
         version: 'link:'
@@ -258,6 +264,12 @@ packages:
         optional: true
       vite:
         optional: true
+
+  '@fontsource-variable/inter@5.3.1':
+    resolution: {integrity: sha512-McJ04rv2/XRd98ijTMKdCTKTDn3DLEiKQ3ZwZ2/DZ+SZPLDVyBkmECYEOV322SwIljiiUzis+IZ6NxZ7+bUPQQ==}
+
+  '@fontsource-variable/syne@5.3.1':
+    resolution: {integrity: sha512-vsLN6OSEUqKJ9xHf5SRUeD7Q+3GQGjxoQUFwX2s9ARtQe6yiCayfhITJVFJ+KAINdxcwM1SbFyMhyFTIPuGjmQ==}
 
   '@jridgewell/gen-mapping@0.3.13':
     resolution:
@@ -1791,6 +1803,10 @@ snapshots:
       '@devframes/hub': 1.4.0(@devframes/agentic@1.4.0)(crossws@0.4.17(srvx@1.0.8))(devframe@1.4.0)
       '@devframes/hub-ui': 1.4.0(@devframes/hub@1.4.0(@devframes/agentic@1.4.0)(crossws@0.4.17(srvx@1.0.8))(devframe@1.4.0))(@devframes/json-render@1.4.0(@devframes/hub@1.4.0(@devframes/agentic@1.4.0)(crossws@0.4.17(srvx@1.0.8))(devframe@1.4.0))(devframe@1.4.0))(devframe@1.4.0)
       vite: 8.4.2(@types/node@22.20.7)(@vitejs/devtools@0.8.3)(jiti@2.7.0)
+
+  '@fontsource-variable/inter@5.3.1': {}
+
+  '@fontsource-variable/syne@5.3.1': {}
 
   '@jridgewell/gen-mapping@0.3.13':
     dependencies:

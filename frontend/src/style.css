@@ -1,1 +1,94 @@
 @import 'tailwindcss';
+
+@theme {
+  --color-ink: #121212;
+  --color-surface: #1e1e1e;
+  --color-surface-2: #262626;
+  --color-fg: #f4f4f4;
+  --color-muted: #999999;
+  --color-accent: #d4ff00;
+  --color-accent-hover: #b8e600;
+  --color-line: #333333;
+
+  --font-head: 'Syne Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --ease-volt: cubic-bezier(0.25, 0.8, 0.25, 1);
+
+  --animate-fade-in: fade-in 0.4s ease forwards;
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--color-ink);
+    color: var(--color-fg);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+    /* Subtle grid background for texture */
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+    background-size: 50px 50px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-head);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  a {
+    color: var(--color-fg);
+    transition: all 0.3s var(--ease-volt);
+  }
+
+  a:hover {
+    color: var(--color-accent);
+  }
+
+  button {
+    cursor: pointer;
+    font-family: var(--font-body);
+    transition: all 0.3s var(--ease-volt);
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2.5 rounded-full bg-accent px-10 py-4 text-base font-semibold text-black;
+    @apply hover:-translate-y-0.5 hover:bg-accent-hover hover:text-black hover:shadow-[0_10px_20px_rgba(212,255,0,0.2)];
+    @apply disabled:pointer-events-none disabled:opacity-60;
+  }
+
+  .field {
+    @apply w-full rounded-xl border border-line bg-surface px-4 py-3.5 text-fg outline-none;
+    @apply placeholder:text-muted focus:border-accent;
+  }
+}
