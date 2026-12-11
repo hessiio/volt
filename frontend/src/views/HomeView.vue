@@ -3,6 +3,7 @@ import { ArrowRight } from 'lucide-vue-next'
 import { onMounted, ref } from 'vue'
 import { RouterLink } from 'vue-router'
 import ProductCard from '@/components/ProductCard.vue'
+import LoadError from '@/components/LoadError.vue'
 import SafeImage from '@/components/SafeImage.vue'
 import { fetchProducts } from '@/lib/products'
 import type { Product } from '@/types'
@@ -86,23 +87,12 @@ onMounted(load)
         :product="product"
       />
     </div>
-    <div
-      v-if="failed"
-      class="flex flex-col items-center gap-6 px-8 pb-16 text-center text-muted lg:px-16"
-      role="alert"
-    >
-      <p>
-        We couldn’t load the collection right now. Please try again in a moment.
-      </p>
 
-      <button
-        type="button"
-        class="rounded-full border border-line bg-transparent px-6 py-2.5 text-sm text-fg hover:border-accent hover:text-accent"
-        @click="load"
-      >
-        Try again
-      </button>
-    </div>
+    <LoadError
+      v-if="failed"
+      message="We couldn’t load the collection right now. Please try again in a moment."
+      @retry="load"
+    />
 
     <p v-else-if="loading" class="px-8 pb-16 text-center text-muted lg:px-16">
       Loading…
